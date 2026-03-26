@@ -33,6 +33,8 @@ partial class Form1
         zastavka = new System.Windows.Forms.ComboBox();
         label1 = new System.Windows.Forms.Label();
         label2 = new System.Windows.Forms.Label();
+        datagrid = new System.Windows.Forms.DataGridView();
+        ((System.ComponentModel.ISupportInitialize)datagrid).BeginInit();
         SuspendLayout();
         // 
         // figo
@@ -52,6 +54,7 @@ partial class Form1
         zastavka.Size = new System.Drawing.Size(315, 23);
         zastavka.TabIndex = 1;
         zastavka.ValueMember = "id";
+        zastavka.SelectedIndexChanged += zastavka_SelectedIndexChanged;
         // 
         // label1
         // 
@@ -71,19 +74,31 @@ partial class Form1
         label2.TabIndex = 3;
         label2.Text = "Zastavka";
         // 
+        // datagrid
+        // 
+        datagrid.Location = new System.Drawing.Point(53, 235);
+        datagrid.Name = "datagrid";
+        datagrid.Size = new System.Drawing.Size(447, 195);
+        datagrid.TabIndex = 4;
+        datagrid.CellContentClick += datagrid_CellContentClick;
+        // 
         // Form1
         // 
         AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         ClientSize = new System.Drawing.Size(800, 450);
+        Controls.Add(datagrid);
         Controls.Add(label2);
         Controls.Add(label1);
         Controls.Add(zastavka);
         Controls.Add(figo);
         Text = "Form1";
         Load += Form1_Load_1;
+        ((System.ComponentModel.ISupportInitialize)datagrid).EndInit();
         ResumeLayout(false);
     }
+
+    private System.Windows.Forms.DataGridView datagrid;
 
     private System.Windows.Forms.Label label2;
 

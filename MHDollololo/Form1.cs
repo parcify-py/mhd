@@ -29,12 +29,35 @@ public partial class Form1 : Form
         {
             id = u["unique_id"].ToString(),
             Nazev = u["stop_name"].ToString()
-        }).ToString();
+        }).ToList();
 
         zastavka.DataSource = data;
+
+        string json_line = await client.GetStringAsync("https://mhd.adamhojer.cz/departures?line="+line+"&stops="+selectId);
+        JsonNode depart = JsonNode.Parse(json_line);
+        var data_dep = depart.AsArray().Select(u => new
+        {
+            linka = u["linka"].ToString(),
+            smer = u["smer"].ToString(),
+            departure = DateTime.Parse(u["cas_odjezdu"].ToString()).ToShortTimeString()
+        }).ToList();
+
+        datagrid.DataSource = data_dep;
     }
 
-    
+
+    private void datagrid_CellContentClick(object sender, DataGridViewCellEventArgs e)
+    {
+    }
+
+    private void zastavka_SelectedIndexChanged(object sender, EventArgs e)
+    {
+
+        if (zastavka.SelectedValue != null)
+        {
+            string selectId = zastavka.SelectedValue.ToString();
+        }
+    }
 }
 
 
