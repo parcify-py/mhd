@@ -9,6 +9,8 @@ public partial class Form1 : Form
         InitializeComponent();
     }
 
+    
+    
     private async void Form1_Load_1(object sender, EventArgs e)
     {
         HttpClient client = new HttpClient();
@@ -32,17 +34,31 @@ public partial class Form1 : Form
         }).ToList();
 
         zastavka.DataSource = data;
-
-        string json_line = await client.GetStringAsync("https://mhd.adamhojer.cz/departures?line="+line+"&stops="+selectId);
-        JsonNode depart = JsonNode.Parse(json_line);
-        var data_dep = depart.AsArray().Select(u => new
+    }
+    
+    private async void zastavka_SelectedIndexChanged_1(object sender, EventArgs e)
+    {
+        if (zastavka.SelectedValue != null && figo.SelectedValue != null)
         {
-            linka = u["linka"].ToString(),
-            smer = u["smer"].ToString(),
-            departure = DateTime.Parse(u["cas_odjezdu"].ToString()).ToShortTimeString()
-        }).ToList();
+            string selectId = zastavka.SelectedValue.ToString();
+            string line_1 = figo.SelectedValue.ToString();
+            
+            HttpClient client = new HttpClient();
+        
+            string json_line = await client.GetStringAsync("https://mhd.adamhojer.cz/departures?line="+line_1+"&stops="+selectId);
+            JsonNode depart = JsonNode.Parse(json_line);
+            var data_dep = depart.AsArray().Select(u => new
+            {
+                linka = u["linka"].ToString(),
+                smer = u["smer"].ToString(),
+                departure = DateTime.Parse(u["cas_odjezdu"].ToString()).ToShortTimeString()
+            }).ToList();
 
-        datagrid.DataSource = data_dep;
+            datagrid.DataSource = data_dep;
+        }
+        
+        
+        
     }
 
 
@@ -50,14 +66,8 @@ public partial class Form1 : Form
     {
     }
 
-    private void zastavka_SelectedIndexChanged(object sender, EventArgs e)
-    {
 
-        if (zastavka.SelectedValue != null)
-        {
-            string selectId = zastavka.SelectedValue.ToString();
-        }
-    }
+    
 }
 
 

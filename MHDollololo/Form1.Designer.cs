@@ -49,12 +49,12 @@ partial class Form1
         // 
         zastavka.DisplayMember = "Nazev";
         zastavka.FormattingEnabled = true;
-        zastavka.Location = new System.Drawing.Point(162, 147);
+        zastavka.Location = new System.Drawing.Point(164, 147);
         zastavka.Name = "zastavka";
         zastavka.Size = new System.Drawing.Size(315, 23);
         zastavka.TabIndex = 1;
         zastavka.ValueMember = "id";
-        zastavka.SelectedIndexChanged += zastavka_SelectedIndexChanged;
+        zastavka.SelectedIndexChanged += zastavka_SelectedIndexChanged_1;
         // 
         // label1
         // 
