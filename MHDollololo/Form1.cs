@@ -38,14 +38,17 @@ public partial class Form1 : Form
     
     private async void zastavka_SelectedIndexChanged_1(object sender, EventArgs e)
     {
-        if (zastavka.SelectedValue != null && figo.SelectedValue != null)
+        if (zastavka.SelectedValue != null && figo.SelectedItem != null)
         {
+            Console.WriteLine("test");
             string selectId = zastavka.SelectedValue.ToString();
-            string line_1 = figo.SelectedValue.ToString();
+            string line_1 = figo.SelectedItem.ToString();
+            Console.WriteLine(line_1);
+            Console.WriteLine(selectId);
             
             HttpClient client = new HttpClient();
         
-            string json_line = await client.GetStringAsync("https://mhd.adamhojer.cz/departures?line="+line_1+"&stops="+selectId);
+            string json_line = await client.GetStringAsync("https://mhd.adamhojer.cz/departures?line="+line_1+"&stop="+selectId);
             JsonNode depart = JsonNode.Parse(json_line);
             var data_dep = depart.AsArray().Select(u => new
             {
